@@ -1,0 +1,2 @@
+inventory A vs inventory B: 91 行 vs 91 行，差异 0 行
+inventory A vs baseline: 91 行 vs 91 行，差异 0 行

@@ -1,0 +1,22 @@
+TIME annual-report.odp 只有生成时间戳不同
+TIME annual-report.pptx 只有生成时间戳不同
+SAME api-doc.md
+SAME audit-events.jsonl
+SAME courses.json
+SAME courses.tsv
+SAME empty.txt
+SAME lab-safety.rtf
+TIME library-guide.epub 只有生成时间戳不同
+SAME notice.html
+SAME server.log
+SAME src/csv-parser.ts
+SAME src/grade-calc.ts
+TIME student-handbook.docx 只有生成时间戳不同
+PDF  student-handbook.pdf 字节不同（该生成器本身不确定，见报告）
+SAME students.csv
+TIME students.xlsx 只有生成时间戳不同
+SAME system-config.json
+TIME teacher-notes.odt 只有生成时间戳不同
+SAME unsupported.png
+
+字节相同 13，仅时间戳 6，zip 内容差异 0，PDF 1，其他差异 0
