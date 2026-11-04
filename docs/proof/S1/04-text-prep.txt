@@ -1,0 +1,6 @@
+$ vpx --env-file=.env.local ./docs/proof/S1/probe-text-prep.ts
+原样发送                         hit@1 69.2%   hit@5 84.6%   MRR 0.756
+换行换成空格（langchain 默认）         hit@1 76.9%   hit@5 84.6%   MRR 0.795
+换行删掉                         hit@1 76.9%   hit@5 84.6%   MRR 0.808
+
+含换行的块：74 / 90

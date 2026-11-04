@@ -15,7 +15,7 @@
 ## 进度表
 
 - [x] S0 测试地基，我写，见下
-- [ ] S1 三条预判与 eval 对照，你写，不碰代码
+- [x] S1 三条预判与 eval 对照，你写，不碰代码
 - [ ] S2 回归用例，你写断言，我写二进制构造器
 - [ ] S3 讲通现有 ingest 四问，你答，不碰代码
 - [ ] S4 端口类型与失败契约，你写，我审
@@ -24,14 +24,16 @@
 - [ ] S7 sync 写顺序与失败语义，你写，我写 SQLite
 - [ ] S8 检索路由与门面，你写，我写打包
 
-## 现状（2026-11-04 核对，S0 完成后）
+## 现状（2026-11-04 核对，S1 完成后）
 
 `vp test` 有 5 个测试文件、12 条用例，全绿；`vp test --coverage` 退出 0。
-`vp check` 全绿（66 文件格式，44 文件类型检查）。摄取仍是 90 块。
+`vp check` 全绿（69 文件格式，46 文件类型检查）。摄取仍是 90 块。
 
-`git` 已有第一个提交（`chore: 初始基线`），仍无远程。学习过程需要的"能回退、能对比"已经具备。
+`git` 已有提交，仍无远程。学习过程需要的"能回退、能对比"已经具备。
 
-embedding 服务在 `127.0.0.1:1234`，对话网关在 `127.0.0.1:3425`，两者独立，`.env.local` 里用 `EMBEDDING_*` 与 `BASE_URL`/`API_KEY` 两组变量。`docs/baseline/eval.txt` 是带向量那一路的实测基线。
+embedding 服务在 `127.0.0.1:1234`，对话网关在 `127.0.0.1:3425`，两者独立，`.env.local` 里用 `EMBEDDING_*` 与 `BASE_URL`/`API_KEY` 两组变量。`docs/baseline/eval.txt` 是带向量那一路的实测基线，与 `docs/proof/S1/01-eval-baseline.txt` 的复跑结果逐位一致。
+
+embedding 服务只挂着两个模型：`text-embedding-qwen3-embedding-4b`（2560 维）与 `text-embedding-nomic-embed-text-v1.5`（768 维）。没有 1536 维的模型，S1 的第三问已按这两个模型实测（见 `docs/proof/S1/07-verdict.md`）。
 
 ## 硬约束
 

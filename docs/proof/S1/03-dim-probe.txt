@@ -1,0 +1,11 @@
+$ vpx --env-file=.env.local ./docs/proof/S1/probe-dims.ts
+语料 90 块，可答题 13 条
+
+qwen3-embedding-4b，只截维度（2560 维原始）
+  2560 维                           hit@1 76.9%   hit@5 84.6%   MRR 0.795
+  1536 维                           hit@1 76.9%   hit@5 84.6%   MRR 0.795
+  768 维                            hit@1 69.2%   hit@5 84.6%   MRR 0.756
+
+nomic-embed-text-v1.5，换的是模型（768 维）
+  无前缀                              hit@1 15.4%   hit@5 23.1%   MRR 0.214
+  带 search_query / search_document 前缀 hit@1 15.4%   hit@5 30.8%   MRR 0.240
