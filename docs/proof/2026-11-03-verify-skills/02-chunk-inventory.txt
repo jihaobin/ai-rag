@@ -1,0 +1,10 @@
+
+  形态=record  块数=12
+  形态=record  块数=14
+  形态=record  块数=3
+  形态=record  块数=16
+  形态=prose  块数=3
+  形态=markup  块数=4
+  形态=unit  块数=4
+  形态=code  块数=3
+
