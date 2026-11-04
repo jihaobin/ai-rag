@@ -21,7 +21,9 @@
 
 `ingest` 的加载器是延迟 `import` 的，循环依赖不表现为运行时报错，而是表现为某个格式在特定 `import` 顺序下才崩。这类缺陷不产生调用方能观察的行为差异，写不出"删掉哪个功能它会红"的断言。
 
-它的护栏是间接的：`loaders/binary.ts` 独立存在之后，任何加载器都可以从它取字节，不需要从 `office.ts` 借。只要 `vp check` 的类型检查和 `vp test` 的摄取用例还在跑，把 `readBinary` 移回 `office.ts` 会让 `pptx.ts` 的 `import` 重新指向邻居，`office.ts` 又反过来需要 `pptx` 的类型，这时 `vp check` 会报循环依赖。所以这条靠类型检查守，不靠用例守。
+它的护栏是间接的：`loaders/binary.ts` 独立存在之后，任何加载器都可以从它取字节，不需要从 `office.ts` 借。
+
+我原以为 `vp check` 能拦住循环依赖，实测不成立。造一对互相 `import` 的文件（`a.ts` 引 `b.ts` 的 `cycleB`，`b.ts` 引 `a.ts` 的 `usesB`），`vp check` 报 49 文件全绿。类型检查不查循环依赖，`import` 形成环在 TypeScript 里是合法的，只有运行时才可能出问题。所以这条目前没有自动护栏，只能靠读代码时看出来。要补的话得另加一条 `import` 图检查，不在这单元范围里。
 
 ## 后三个 bug 在 S8 覆盖
 
