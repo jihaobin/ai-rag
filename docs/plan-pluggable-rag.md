@@ -14,7 +14,7 @@
 
 ## 进度表
 
-- [ ] S0 测试地基，我写，见下
+- [x] S0 测试地基，我写，见下
 - [ ] S1 三条预判与 eval 对照，你写，不碰代码
 - [ ] S2 回归用例，你写断言，我写二进制构造器
 - [ ] S3 讲通现有 ingest 四问，你答，不碰代码
@@ -24,19 +24,18 @@
 - [ ] S7 sync 写顺序与失败语义，你写，我写 SQLite
 - [ ] S8 检索路由与门面，你写，我写打包
 
-## 现状（2026-11-03 核对）
+## 现状（2026-11-04 核对，S0 完成后）
 
-`tests/` 是空目录，`vp test` 直接以退出码 1 结束并打印 `No test files found`。所以任何改动目前都没有回归网，S0 必须先做。
+`vp test` 有 5 个测试文件、12 条用例，全绿；`vp test --coverage` 退出 0。
+`vp check` 全绿（66 文件格式，44 文件类型检查）。摄取仍是 90 块。
 
-`git` 没有任何提交，也没有远程。学习过程需要能回退、能对比，第一个提交不能省。
+`git` 已有第一个提交（`chore: 初始基线`），仍无远程。学习过程需要的"能回退、能对比"已经具备。
 
-`vp check` 全绿，55 个文件格式正确，35 个文件无 lint 与类型错误。注册表声明 47 个扩展名，语料覆盖 16 种格式，`data/samples` 递归 20 个文件，摄取产出 90 块。
-
-embedding 服务在 `127.0.0.1:1234`，对话网关在 `127.0.0.1:3425`，两者独立，`.env.local` 里用 `EMBEDDING_*` 与 `BASE_URL`/`API_KEY` 两组变量。
+embedding 服务在 `127.0.0.1:1234`，对话网关在 `127.0.0.1:3425`，两者独立，`.env.local` 里用 `EMBEDDING_*` 与 `BASE_URL`/`API_KEY` 两组变量。`docs/baseline/eval.txt` 是带向量那一路的实测基线。
 
 ## 硬约束
 
-`src/index.ts` 是用户自己的试验脚本，任何单元都不改它。覆盖率统计也要把它排除，否则一个含顶层 `await` 的脚本会把数字拖偏。
+`src/index.ts` 是用户自己的试验脚本，任何单元都不改它。覆盖率统计也要把它排除：它会真去连上面两个服务并读一个 `.docx`，算进来等于让覆盖率数字依赖这两个服务在不在。
 
 新增依赖用 `vp add`，不用 npm。`vp test` 用的 Vitest 由 Vite+ 内置，版本是 5.0.5，所以覆盖率提供者必须钉 `@vitest/coverage-v8@5.0.5`，装 5.1.0 会版本错配。
 
@@ -84,11 +83,11 @@ embedding 服务在 `127.0.0.1:1234`，对话网关在 `127.0.0.1:3425`，两者
 
 文件是 `vite.config.ts` 的 `test` 块、`tests/helpers/temp.ts`、`tests/helpers/write.ts`、`tests/helpers/clock.ts`、`tests/ingest/contract.test.ts`、`tests/smoke.test.ts`、`scripts/verify/chunk-inventory.ts`、`docs/baseline/chunk-inventory.txt`、`.github/workflows/ci.yml`、`.gitignore` 增补。
 
-`test` 块的关键三项。`include` 指向 `tests/**/*.test.ts`。`testTimeout` 与 `hookTimeout` 都是 30000，因为 PPTX、PDF、ODT 的解析在冷缓存下会超过默认 5 秒。`coverage.include` 是 `src/**`，`exclude` 里放 `src/index.ts`。
+`test` 块的关键三项。`include` 指向 `tests/**/*.test.ts`。`testTimeout` 与 `hookTimeout` 都是 30000，理由是给 CI 留余量，不是解析慢（实测见 `docs/proof/S0/05-verdict.md`，整目录 20 文件在 Vitest 里只要 1.87 秒）。`coverage.include` 是 `src/**`，`exclude` 里放 `src/index.ts`、`src/eval/**`、`src/ingest/loaders/**`。
 
 `chunk-inventory.ts` 是行为基线。它摄取 `data/samples`，按相对路径与块序号排序，每行输出 `相对路径 序号 排序后的metadata键 sha1(正文)`，最后一行输出块数。路径是相对语料根的，所以仓库换目录不会让基线漂移。
 
-验收命令是 `vp test` 打印 2 个测试文件全绿，以及 `vpx ./scripts/verify/chunk-inventory.ts` 输出 90 行。
+验收命令是 `vp test` 打印 5 个测试文件全绿，以及 `vpx ./scripts/verify/chunk-inventory.ts` 输出 91 行（90 行块 + 1 行总数）。
 
 这一单元你不需要读代码，但有三问要能答。为什么测试超时设 30 秒。为什么块清单每一行都要排序。为什么覆盖率排除 `src/index.ts`。
 
@@ -186,9 +185,11 @@ sync 的写顺序是嵌入、upsert、删除、写 source 状态。任一步失�
 
 ## 还没定的数字
 
-覆盖率门槛要等 S0 实测之后填，覆盖范围是 `src/core`、`src/store`、`src/sync`、`src/retrieve`、`src/embed`，不含加载器与评测脚本，因为解析器让行覆盖率失真。门槛取实测值向下取整，之后只升不降。
+覆盖率门槛已在 S0 实测填入：语句 77、分支 60、函数 70、行 79，一律向下取整。范围是 `src/**` 减去 `src/index.ts`、`src/eval/**`、`src/ingest/loaders/**`。门槛之后只升不降。
 
-`docs/baseline/eval.txt` 要等 S0 跑一次 `vp run eval` 后落盘，并写明这次向量那一路有没有跑起来。降级成 BM25 单路的数字不能当基线。
+S4 起新增的 `src/core`、`src/store`、`src/sync`、`src/retrieve`、`src/embed` 会改变分母，每加一个目录都要重测一次再决定要不要抬门槛，不要让它自己滑下去。
+
+`docs/baseline/eval.txt` 已落盘，并写明向量那一路跑起来了（MRR 0.795），不是 BM25 单路降级。
 
 ## 学习记录
 

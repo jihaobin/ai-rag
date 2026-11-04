@@ -1,0 +1,10 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.0.5 D:/project/ai-rag
+
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  14:30:08
+   Duration  599ms (import 78%, transform 15%, tests 5%, worker 2%)
+

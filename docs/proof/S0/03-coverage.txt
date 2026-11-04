@@ -1,0 +1,33 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.0.5 D:/project/ai-rag
+      Coverage enabled with v8
+
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  14:30:10
+   Duration  825ms (import 69%, transform 21%, worker 6%, tests 4%)
+
+ % Coverage report from v8
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |   77.02 |    60.65 |      70 |   79.25 |                   
+ ingest          |   90.66 |    77.14 |     100 |   94.11 |                   
+  chunk.ts       |    62.5 |    33.33 |     100 |    62.5 | 49-57             
+  ingest.ts      |   92.85 |    81.66 |     100 |      98 | 80                
+  registry.ts    |     100 |       75 |     100 |     100 | 191               
+ ingest/chunkers |   63.01 |    38.46 |   43.75 |   64.17 |                   
+  code.ts        |   16.66 |        0 |       0 |   16.66 | 50-67             
+  markup.ts      |   84.44 |    51.42 |     100 |   85.36 | 113-119           
+  prose.ts       |       0 |      100 |       0 |       0 | 17-24             
+  records.ts     |      35 |    13.33 |   14.28 |   38.88 | 38-44,64-75       
+-----------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 77.02% ( 114/148 )
+Branches     : 60.65% ( 74/122 )
+Functions    : 70% ( 21/30 )
+Lines        : 79.25% ( 107/135 )
+================================================================================
