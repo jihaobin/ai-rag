@@ -41,13 +41,15 @@ export default defineConfig({
       // 加载器是格式解析的薄封装，行覆盖率反映的是解析库的行为，不是我们的逻辑。
       // 评测脚本只被 scripts/eval 驱动，不归库的测试覆盖。
       exclude: ["src/index.ts", "src/eval/**", "src/ingest/loaders/**"],
-      // 门槛是 S0 的实测值向下取整，之后只升不降。
-      // 现在 chunkers/code.ts 与 prose.ts 还没用例，这个数字因此偏低，是有意的起点。
+      // 门槛是实测值向下取整，之后只升不降。
+      // S0 建这套的时候是 77/60/70/79，S2 补了五条回归用例之后实测
+      // 87.83/71.31/93.33/90.37，按计划抬到 87/71/93/90。
+      // chunkers/code.ts 仍然只有 16.66%，那是还没写用例，不是回归。
       thresholds: {
-        statements: 77,
-        branches: 60,
-        functions: 70,
-        lines: 79,
+        statements: 87,
+        branches: 71,
+        functions: 93,
+        lines: 90,
       },
     },
   },
