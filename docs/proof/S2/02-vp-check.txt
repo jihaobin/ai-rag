@@ -1,0 +1,3 @@
+note: You are running `vp check` as a Vite+ built-in command. If you meant to run the check npm script, use `vpr check` instead.
+pass: All 78 files are correctly formatted (158ms, 24 threads)
+pass: Found no warnings, lint errors, or type errors in 52 files (409ms, 24 threads)

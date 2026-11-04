@@ -1,0 +1,11 @@
+$ vp test ⊘ cache disabled
+
+ RUN  v5.0.5 D:/project/ai-rag
+
+
+ Test Files  10 passed (10)
+      Tests  18 passed (18)
+   Start at  21:50:29
+   Duration  1.20s (import 77%, tests 15%, transform 7%, worker 1%)
+
+
