@@ -20,3 +20,13 @@ coverage/
 
 # 学习记录：预判、复盘、答辩稿。个人笔记，不是工程事实。
 learning/
+
+# 个人编辑器的私有对话/风格规则，不随开源仓库分发
+.cursor/rules/
+
+# 本地索引/数据库缓存产物
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.cache/

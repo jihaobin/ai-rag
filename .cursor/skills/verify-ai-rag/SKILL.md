@@ -56,7 +56,7 @@ Test-NetConnection -ComputerName 127.0.0.1 -Port 1234 -InformationLevel Quiet
 一条只读检查，跑在怀疑"环境不对"的时候：
 
 ```powershell
-cd d:\project\ai-rag
+# 在仓库根目录执行
 Write-Output "--- 语料 ---"; (Get-ChildItem data\samples -File -Recurse | Measure-Object).Count
 Write-Output "--- 依赖 ---"; Test-Path node_modules/vite-plus
 Write-Output "--- 工具链 ---"; vp --version

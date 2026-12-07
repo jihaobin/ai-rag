@@ -1,16 +1,16 @@
 {
   "name": "ai-rag",
   "version": "0.0.0",
-  "description": "A starter for creating a TypeScript package.",
-  "homepage": "https://github.com/author/library#readme",
+  "description": "Pluggable multi-format document ingestion and retrieval evaluation framework for RAG pipelines.",
+  "homepage": "https://github.com/jihaobin/ai-rag#readme",
   "bugs": {
-    "url": "https://github.com/author/library/issues"
+    "url": "https://github.com/jihaobin/ai-rag/issues"
   },
   "license": "MIT",
-  "author": "Author Name <author.name@mail.com>",
+  "author": "Haobin Ji <2644263665@qq.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/author/library.git"
+    "url": "git+https://github.com/jihaobin/ai-rag.git"
   },
   "files": [
     "dist"

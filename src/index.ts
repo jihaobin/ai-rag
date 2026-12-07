@@ -1,24 +1,26 @@
-import { RecursiveCharacterTextSplitter } from "@langchain/classic/text_splitter";
-import { DocxLoader } from "@langchain/community/document_loaders/fs/docx";
-import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
-import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
-
 import path from "node:path";
+import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
+import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
+import { ingestDirectory } from "./ingest/ingest.ts";
+
+const SAMPLES = path.resolve(import.meta.dirname, "../data/samples");
 
 // 1. 加载数据
 
-const loader = new DocxLoader(
-  path.resolve(import.meta.dirname, "../data/samples/student-handbook.docx"),
-);
-const docs = await loader.load();
-
-// 2. 数据切分
-
-const splitter = new RecursiveCharacterTextSplitter({
-  chunkSize: 350,
-  chunkOverlap: 20,
+const results = await ingestDirectory(SAMPLES, {
+  // 并发度：PDF 解析是 CPU 密集的，开太高反而更慢
+  concurrency: 4,
+  // 单文件块数上限，防止一个异常大的文件把向量库冲爆
+  maxChunksPerFile: 2000,
+  // 块长覆盖：不传就用各格式的默认值
+  // chunk: { size: 400, overlap: 60 },
 });
-const chunks = await splitter.splitDocuments(docs);
+
+if (results.some((result) => result.ok === false)) {
+  console.error(results.filter((result) => result.ok === false).map((result) => result.error));
+}
+
+const chunks = results.map((result) => (result.ok ? result.value.chunks : [])).flat();
 
 const embeddings = new OpenAIEmbeddings({
   model: process.env.EMBEDDING_MODEL,
@@ -26,7 +28,7 @@ const embeddings = new OpenAIEmbeddings({
   configuration: { baseURL: process.env.EMBEDDING_BASE_URL },
 });
 
-const question = "新生最晚什么时候要把注册手续办完？";
+const question = "卢思远同学的各个学科成绩是多少";
 
 const store = new MemoryVectorStore(embeddings);
 await store.addDocuments(chunks); // 内部自己调 embedDocuments，你那行 vectors 可以删掉
@@ -34,8 +36,10 @@ const hits = await store.similaritySearchWithScore(question, 3);
 
 const context = hits.map(([doc], i) => `[${i + 1}] ${doc.pageContent}`).join("\n\n");
 
+console.log("context", context);
+
 const llm = new ChatOpenAI({
-  model: "workbuddy-ai/deepseek-v4.1-flash",
+  model: "workbuddy-ai/hy4free",
   apiKey: process.env.API_KEY,
   configuration: { baseURL: process.env.BASE_URL },
 });
